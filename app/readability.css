@@ -1,0 +1,157 @@
+/* A clearer type scale for clinic staff and patients. */
+:root {
+  --muted: #747f79;
+  --muted-strong: #59645e;
+}
+
+:root[data-theme="dark"] {
+  --muted: #a2b0a7;
+  --muted-strong: #c5d0c9;
+}
+
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; }
+.clinic-workspace strong { font-size: 12px; }
+.clinic-workspace small { font-size: 10px; }
+.sidebar-label { font-size: 10px; }
+.clinic-nav-link { font-size: 13px; }
+.nav-badge { font-size: 10px; }
+.sidebar-help strong { font-size: 12px; }
+.sidebar-help p { font-size: 11px; }
+.sidebar-help button { font-size: 11px; }
+.admin-profile strong { font-size: 11px; }
+.admin-profile small { font-size: 10px; }
+.topbar-location { font-size: 12px; }
+.theme-toggle { font-size: 11px; }
+.page-content { max-width: 1480px; }
+.page-heading h1 { font-size: 29px; letter-spacing: -.6px; }
+.page-heading p { font-size: 13px; }
+.page-eyebrow { font-size: 10px; letter-spacing: .1em; }
+.button { min-height: 40px; padding-left: 15px; padding-right: 15px; font-size: 12px; }
+.button-primary,.clinic-brand-mark,.preview-mark { color: var(--accent-foreground, #fff); }
+.week-day.selected > strong { color: var(--accent-foreground, #fff); }
+.metric-card { min-height: 160px; padding: 17px 18px 15px; }
+.metric-label { font-size: 12px; }
+.metric-number { font-size: 31px; }
+.metric-card > small { font-size: 11px; }
+.metric-foot { font-size: 10px; }
+.metric-bottom-link a { font-size: 10px; }
+.metric-progress-label { font-size: 9px; }
+.card-heading h2 { font-size: 15px; }
+.card-heading p { font-size: 11px; }
+.calendar-week-strip { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; padding: 9px 0 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.week-day { min-width: 0; min-height: 53px; display: grid; justify-items: center; align-content: center; gap: 5px; position: relative; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.week-day:hover { background: var(--soft); }
+.week-day > span { font-size: 9px; }
+.week-day > strong { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: var(--foreground); font-size: 10px; font-weight: 550; }
+.week-day.selected { background: var(--accent-soft); color: var(--accent); }
+.week-day.selected > strong { background: var(--accent); color: #fff; }
+.week-day > i { position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; }
+.week-day > i.has-appointments { background: #83b397; }
+.text-link { font-size: 11px; }
+.clinic-table { min-width: 690px; }
+.clinic-table th { padding: 11px 10px; font-size: 9px; }
+.clinic-table td { padding: 12px 10px; }
+.clinic-table td > strong { font-size: 11px; }
+.clinic-table td > small { font-size: 10px; }
+.patient-cell { gap: 10px; }
+.patient-cell strong { font-size: 11px; }
+.patient-cell small { font-size: 10px; }
+.patient-avatar { width: 32px; height: 32px; font-size: 9px; }
+.status-badge { padding: 5px 8px; font-size: 9px; }
+.small-action { padding: 7px 9px; font-size: 9px; }
+.quiet-action { font-size: 10px; }
+.card-bottom { min-height: 42px; font-size: 10px; }
+.schedule-time { font-size: 10px; }
+.schedule-event strong { font-size: 11px; }
+.schedule-event span { font-size: 10px; }
+.schedule-callout strong { font-size: 10px; }
+.schedule-callout p,.schedule-callout a { font-size: 9px; }
+.today-marker { font-size: 8px; }
+.week-day > span { font-size: 9px; }
+.week-day > strong { width: 25px; height: 25px; font-size: 10px; }
+.dashboard-footer { font-size: 10px; }
+.list-toolbar { min-height: 72px; }
+.filter-tabs button { padding: 8px 10px; font-size: 10px; }
+.filter-tabs button span { font-size: 9px; }
+.clinic-search { height: 37px; }
+.clinic-search input { font-size: 11px; }
+.toolbar-title { font-size: 12px; }
+.toolbar-caption { font-size: 10px; }
+.visit-count,.history-note { font-size: 10px; }
+.history-summary small { font-size: 10px; }
+.history-summary strong { font-size: 18px; }
+.notification-info strong { font-size: 11px; }
+.notification-info p { font-size: 10px; }
+.demo-pill { font-size: 8px; }
+.settings-section-intro h2 { font-size: 12px; }
+.settings-section-intro p { font-size: 10px; }
+.settings-index { font-size: 9px; }
+.setting-control { font-size: 10px; }
+.setting-control > input,.setting-control > select { height: 38px; font-size: 11px; }
+.color-input-wrap code { font-size: 10px; }
+.setting-subheading strong { font-size: 11px; }
+.setting-subheading > span { font-size: 10px; }
+.weekday-selector label span { min-width: 61px; height: 34px; font-size: 10px; }
+.settings-hint,.settings-reset { font-size: 9px; }
+.settings-add { padding: 7px 10px; font-size: 10px; }
+.editable-inputs .setting-control input,.duration-control select { font-size: 10px; }
+.active-toggle { font-size: 9px; }
+.preview-page-label { font-size: 8px; }
+.settings-error { font-size: 10px; }
+.clinic-phone { font-size: 11px; }
+.booking-intro h1 { font-size: clamp(34px, 3.5vw, 46px); }
+.booking-intro > p { font-size: 13px; line-height: 1.7; }
+.clinic-kicker { font-size: 10px; }
+.clinic-provider strong { font-size: 11px; }
+.clinic-provider span { font-size: 10px; }
+.booking-trust,.booking-side-foot { font-size: 10px; }
+.form-heading h2 { font-size: 21px; }
+.form-heading p { font-size: 11px; }
+.booking-fieldset legend { font-size: 10px; }
+.booking-fieldset legend > span { font-size: 12px; }
+.visit-option { padding: 11px; }
+.visit-option strong { font-size: 11px; }
+.visit-option small { font-size: 10px; line-height: 1.45; }
+.visit-option > b { font-size: 10px; }
+.form-control { font-size: 10px; }
+.form-control input,.form-control select,.form-control textarea { min-height: 40px; padding: 9px 10px; font-size: 12px; }
+.form-control textarea { min-height: auto; }
+.slot-title strong { font-size: 10px; }
+.slot-title span { font-size: 9px; }
+.slot-button { min-height: 35px; font-size: 10px; }
+.no-slots,.form-error { font-size: 10px; }
+.submit-booking { min-height: 43px; }
+.booking-terms { font-size: 9px; }
+.booking-form-foot { font-size: 10px; }
+.public-footer { font-size: 10px; }
+.booking-success > p { font-size: 12px; line-height: 1.7; }
+.success-details span { font-size: 10px; }
+.success-details strong { font-size: 12px; }
+.success-details b { font-size: 11px; }
+.success-note { font-size: 10px; }
+.patient-modal h2 { font-size: 19px; }
+.patient-modal-head p,.patient-history-row b { font-size: 10px; }
+.patient-history-row small { font-size: 9px; }
+.patient-modal-actions .button { min-height: 37px; font-size: 10px; }
+
+@media (max-width: 760px) {
+  .page-heading-action .button { width: auto; min-width: 0; height: auto; min-height: 33px; padding: 0 9px; font-size: 9px; }
+  .page-heading-action .button > span { font-size: 11px; }
+  .page-heading h1 { font-size: 23px; }
+  .page-heading p { font-size: 11px; }
+  .clinic-nav-link { font-size: 11px; }
+  .metric-card { min-height: 140px; padding: 13px 12px; }
+  .metric-label { font-size: 10px; }
+  .metric-number { font-size: 27px; }
+  .metric-card > small { font-size: 9px; }
+  .metric-bottom-link a { font-size: 9px; }
+  .clinic-table th { font-size: 8px; }
+  .clinic-table td > strong,.patient-cell strong { font-size: 10px; }
+  .clinic-table td > small,.patient-cell small { font-size: 9px; }
+  .filter-tabs button { font-size: 9px; }
+  .clinic-search input { font-size: 10px; }
+  .booking-layout { gap: 17px; }
+  .booking-intro h1 { font-size: 29px; }
+  .booking-intro > p { font-size: 11px; }
+  .form-heading h2 { font-size: 18px; }
+}
