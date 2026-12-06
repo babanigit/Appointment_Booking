@@ -4,7 +4,8 @@ import "./readability.css";
 
 export const metadata: Metadata = {
   title: "Wellnest — Willow Creek Clinic",
-  description: "Manage clinic appointments and request a patient visit with Willow Creek Clinic.",
+  description:
+    "Manage clinic appointments and request a patient visit with Willow Creek Clinic.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -133,10 +133,40 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 .patient-modal-head p,.patient-history-row b { font-size: 10px; }
 .patient-history-row small { font-size: 9px; }
 .patient-modal-actions .button { min-height: 37px; font-size: 10px; }
+.api-test-panel { display: flex; gap: 13px; padding: 16px; margin: 4px 0 19px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow); }
+.api-test-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 9px; background: var(--soft); color: var(--muted-strong); font-size: 16px; font-weight: 700; }
+.api-test-success .api-test-icon { background: var(--green-soft); color: var(--green); }
+.api-test-error .api-test-icon { background: var(--red-soft); color: var(--red); }
+.api-test-content { min-width: 0; flex: 1; }
+.api-test-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.api-test-heading h2 { margin: 0; font-size: 14px; }
+.api-test-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.api-test-badge { flex: 0 0 auto; padding: 5px 8px; border-radius: 14px; background: var(--soft); color: var(--muted-strong); font-size: 9px; }
+.api-badge-success { background: var(--green-soft); color: var(--green); }
+.api-badge-error { background: var(--red-soft); color: var(--red); }
+.api-badge-checking { background: var(--accent-soft); color: var(--accent); }
+.api-endpoint { display: block; margin-top: 12px; padding: 9px 10px; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 5px; background: var(--soft); color: var(--muted-strong); font-family: var(--font-geist-mono, ui-monospace), monospace; font-size: 10px; }
+.api-result,.api-error { display: grid; gap: 5px; padding: 10px; margin-top: 9px; border-radius: 5px; font-size: 10px; }
+.api-result { background: var(--green-soft); color: var(--green); }
+.api-result span,.api-result small { color: var(--muted-strong); font-size: 9px; }
+.api-error { background: var(--red-soft); color: var(--red); }
+.api-error span { font-size: 10px; line-height: 1.5; }
+.api-error small { color: var(--muted-strong); font-size: 9px; line-height: 1.5; }
+.api-test-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 9px; }
+.api-test-button { flex: 0 0 auto; }
+.api-spinner { width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: api-spin .7s linear infinite; }
+@keyframes api-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 760px) {
   .page-heading-action .button { width: auto; min-width: 0; height: auto; min-height: 33px; padding: 0 9px; font-size: 9px; }
   .page-heading-action .button > span { font-size: 11px; }
+  .api-test-panel { padding: 12px; gap: 9px; }
+  .api-test-icon { width: 29px; height: 29px; flex-basis: 29px; }
+  .api-test-heading h2 { font-size: 12px; }
+  .api-test-heading p { font-size: 9px; }
+  .api-test-badge { font-size: 8px; }
+  .api-test-footer { align-items: flex-start; flex-direction: column; }
+  .api-test-button { align-self: flex-end; }
   .page-heading h1 { font-size: 23px; }
   .page-heading p { font-size: 11px; }
   .clinic-nav-link { font-size: 11px; }

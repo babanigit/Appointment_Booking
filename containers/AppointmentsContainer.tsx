@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import AppointmentTable from "@/components/AppointmentTable";
 import PageHeader from "@/components/PageHeader";
-import { defaultClinicSettings, getClinicSettings, listAppointments, updateAppointmentStatus, type Appointment, type AppointmentStatus } from "@/services/clinicApi";
+import { listAppointments, updateAppointmentStatus } from "@/services/api/appointments";
+import { defaultClinicSettings, getClinicSettings } from "@/services/api/clinic";
+import type { Appointment, AppointmentStatus } from "@/services/api/types";
 
 const filters = ["All", "Needs review", "Confirmed", "Cancelled"] as const;
 type Filter = typeof filters[number];
@@ -15,17 +17,21 @@ export default function AppointmentsContainer() {
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
   useEffect(() => {
-    void listAppointments().then(setAppointments);
-    void getClinicSettings().then((settings) => setProviderNames(Object.fromEntries(settings.providers.map((provider) => [provider.id, provider.name]))));
+    void listAppointments().then(setAppointments).catch((caught: unknown) => setNotice(caught instanceof Error ? caught.message : "Could not load appointments."));
+    void getClinicSettings().then((settings) => setProviderNames(Object.fromEntries(settings.providers.map((provider) => [provider.id, provider.name])))).catch((caught: unknown) => setNotice(caught instanceof Error ? caught.message : "Could not load clinic settings."));
   }, []);
   const visible = useMemo(() => appointments.filter((appointment) => {
     const matchesFilter = filter === "All" || (filter === "Needs review" ? appointment.status === "pending" : appointment.status === filter.toLowerCase());
     return matchesFilter && `${appointment.clientName} ${appointment.email} ${appointment.visitType} ${appointment.reason}`.toLowerCase().includes(query.toLowerCase());
   }), [appointments, filter, query]);
   const changeStatus = async (appointment: Appointment, status: AppointmentStatus) => {
-    await updateAppointmentStatus(appointment.id, status);
-    setAppointments(await listAppointments());
-    setNotice(status === "confirmed" ? `Confirmation email queued for ${appointment.clientName}.` : status === "cancelled" ? `Cancellation email queued for ${appointment.clientName}.` : "Appointment marked as completed.");
+    try {
+      await updateAppointmentStatus(appointment.id, status);
+      setAppointments(await listAppointments());
+      setNotice(status === "confirmed" ? `Confirmation email queued for ${appointment.clientName}.` : status === "cancelled" ? `Cancellation email queued for ${appointment.clientName}.` : "Appointment marked as completed.");
+    } catch (caught) {
+      setNotice(caught instanceof Error ? caught.message : "Could not update appointment.");
+    }
     window.setTimeout(() => setNotice(""), 3500);
   };
   return <div className="page-content"><PageHeader eyebrow="SCHEDULE MANAGEMENT" title="Appointments" description="Review requests and keep your clinic schedule up to date." action={<a className="button button-secondary" href="/book" target="_blank" rel="noreferrer">↗ Public booking page</a>}/>

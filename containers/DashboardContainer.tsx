@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import AppointmentTable from "@/components/AppointmentTable";
 import PageHeader from "@/components/PageHeader";
-import { defaultClinicSettings, formatDate, getAvailableSlotCount, getClinicSettings, listAppointments, updateAppointmentStatus, type Appointment } from "@/services/clinicApi";
+import { getAvailableSlotCount, listAppointments, updateAppointmentStatus } from "@/services/api/appointments";
+import { defaultClinicSettings, getClinicSettings } from "@/services/api/clinic";
+import { formatDate } from "@/services/api/formatters";
+import type { Appointment } from "@/services/api/types";
 
 function todayString() { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`; }
 
@@ -15,9 +18,9 @@ export default function DashboardContainer() {
   const [selectedDate, setSelectedDate] = useState(() => todayString());
   const [notice, setNotice] = useState("");
   useEffect(() => {
-    void listAppointments().then(setAppointments);
-    void getAvailableSlotCount().then(setAvailableSlots);
-    void getClinicSettings().then((settings) => setProviderNames(Object.fromEntries(settings.providers.map((provider) => [provider.id, provider.name]))));
+    void listAppointments().then(setAppointments).catch((caught: unknown) => setNotice(caught instanceof Error ? caught.message : "Could not load appointments."));
+    void getAvailableSlotCount().then(setAvailableSlots).catch((caught: unknown) => setNotice(caught instanceof Error ? caught.message : "Could not load availability."));
+    void getClinicSettings().then((settings) => setProviderNames(Object.fromEntries(settings.providers.map((provider) => [provider.id, provider.name])))).catch((caught: unknown) => setNotice(caught instanceof Error ? caught.message : "Could not load clinic settings."));
   }, []);
   const today = todayString();
   const todays = appointments.filter((appointment) => appointment.date === today && ["pending", "confirmed"].includes(appointment.status));
@@ -31,9 +34,13 @@ export default function DashboardContainer() {
   });
   const pending = appointments.filter((appointment) => appointment.status === "pending").length;
   const confirm = async (appointment: Appointment) => {
-    await updateAppointmentStatus(appointment.id, "confirmed");
-    setAppointments(await listAppointments());
-    setNotice(`Appointment for ${appointment.clientName} approved. Confirmation email queued.`);
+    try {
+      await updateAppointmentStatus(appointment.id, "confirmed");
+      setAppointments(await listAppointments());
+      setNotice(`Appointment for ${appointment.clientName} approved. Confirmation email queued.`);
+    } catch (caught) {
+      setNotice(caught instanceof Error ? caught.message : "Could not approve appointment.");
+    }
     window.setTimeout(() => setNotice(""), 3500);
   };
   return <div className="page-content">

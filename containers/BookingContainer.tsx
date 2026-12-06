@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { createAppointment, defaultClinicSettings, formatDate, formatTime, getAccentForeground, getAvailableSlots, getClinicSettings, type ClinicSettings } from "@/services/clinicApi";
+import { createAppointment, getAvailableSlots } from "@/services/api/appointments";
+import { defaultClinicSettings, getAccentForeground, getClinicSettings } from "@/services/api/clinic";
+import { formatDate, formatTime } from "@/services/api/formatters";
+import type { ClinicSettings } from "@/services/api/types";
 function localDate(date: Date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; }
 
 export default function BookingContainer() {
@@ -23,8 +26,8 @@ export default function BookingContainer() {
   const activeServices = clinic.services.filter((item) => item.active);
   const activeProviders = clinic.providers.filter((item) => item.active);
   const selectedVisit = activeServices.find((item) => item.name === visitType) ?? activeServices[0] ?? defaultClinicSettings.services[0];
-  useEffect(() => { void getClinicSettings().then((saved) => { setClinic(saved); setVisitType(saved.services.find((item) => item.active)?.name ?? ""); setProviderId(saved.providers.find((item) => item.active)?.id ?? ""); }); }, []);
-  useEffect(() => { void getAvailableSlots(date, selectedVisit.duration, providerId).then((available) => { setSlots(available); setTime((current) => available.includes(current) ? current : available[0] ?? ""); }); }, [date, selectedVisit.duration, providerId]);
+  useEffect(() => { void getClinicSettings().then((saved) => { setClinic(saved); setVisitType(saved.services.find((item) => item.active)?.name ?? ""); setProviderId(saved.providers.find((item) => item.active)?.id ?? ""); }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Could not load clinic settings.")); }, []);
+  useEffect(() => { void getAvailableSlots(date, selectedVisit.duration, providerId).then((available) => { setSlots(available); setTime((current) => available.includes(current) ? current : available[0] ?? ""); }).catch((caught: unknown) => { setSlots([]); setError(caught instanceof Error ? caught.message : "Could not load available times."); }); }, [date, selectedVisit.duration, providerId]);
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import PageHeader from "@/components/PageHeader";
-import { defaultClinicSettings, getClinicSettings, saveClinicSettings, type ClinicSettings } from "@/services/clinicApi";
+import DotnetApiTestPanel from "@/components/DotnetApiTestPanel";
+import { defaultClinicSettings, getClinicSettings, saveClinicSettings } from "@/services/api/clinic";
+import type { ClinicSettings } from "@/services/api/types";
 
 const weekdayLabels = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -11,7 +13,11 @@ export default function SettingsContainer() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => { void getClinicSettings().then(setSettings); }, []);
+  useEffect(() => {
+    void getClinicSettings().then(setSettings).catch((caught: unknown) => {
+      setError(caught instanceof Error ? caught.message : "Could not load clinic settings.");
+    });
+  }, []);
   const update = <K extends keyof ClinicSettings>(key: K, value: ClinicSettings[K]) => setSettings((current) => ({ ...current, [key]: value }));
   const updateService = (id: string, key: "name" | "description" | "duration" | "active", value: string | number | boolean) => update("services", settings.services.map((service) => service.id === id ? { ...service, [key]: value } : service));
   const updateProvider = (id: string, key: "name" | "specialty" | "active", value: string | boolean) => update("providers", settings.providers.map((provider) => provider.id === id ? { ...provider, [key]: value } : provider));
@@ -26,21 +32,31 @@ export default function SettingsContainer() {
     if (!settings.services.some((service) => service.active)) { setError("Keep at least one appointment type bookable."); return; }
     if (!settings.providers.some((provider) => provider.active)) { setError("Keep at least one clinician bookable."); return; }
     setSaving(true);
-    await saveClinicSettings(settings);
-    setSaving(false);
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 2800);
+    try {
+      await saveClinicSettings(settings);
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2800);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not save clinic settings.");
+    } finally {
+      setSaving(false);
+    }
   };
   const reset = async () => {
     setSettings(defaultClinicSettings);
-    await saveClinicSettings(defaultClinicSettings);
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 2800);
+    try {
+      await saveClinicSettings(defaultClinicSettings);
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2800);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not restore clinic settings.");
+    }
   };
   return <div className="page-content settings-content">
     <PageHeader eyebrow="PERSONALIZE YOUR WORKSPACE" title="Clinic settings" description="Set the details patients see and the schedule your team works." action={<button className="button button-primary save-settings" type="submit" form="clinic-settings-form" disabled={saving}><span>✓</span>{saving ? "Saving…" : saved ? "Saved" : "Save changes"}</button>} />
     {saved && <div className="inline-notice">✓ Settings saved. Your booking page has been updated.</div>}
     {error && <div className="settings-error">{error}</div>}
+    <DotnetApiTestPanel />
     <form id="clinic-settings-form" onSubmit={(event) => void save(event)}>
       <section className="settings-section"><div className="settings-section-intro"><span className="settings-index">01</span><div><h2>Clinic profile</h2><p>These details appear on your public booking page.</p></div></div><div className="settings-panel"><div className="settings-brand-preview" style={{ "--accent": settings.accentColor } as React.CSSProperties}><span className="preview-mark">✳</span><span><strong>{settings.brandName || "your clinic"}<i>.</i></strong><small>{settings.clinicName}</small></span><span className="preview-page-label">BOOKING PAGE PREVIEW</span></div><div className="settings-fields two-col"><label className="setting-control"><span>Clinic name</span><input required value={settings.clinicName} onChange={(event) => update("clinicName", event.target.value)} placeholder="Willow Creek Clinic"/></label><label className="setting-control"><span>Brand name</span><input required value={settings.brandName} onChange={(event) => update("brandName", event.target.value)} placeholder="wellnest"/></label><label className="setting-control span-two"><span>Tagline</span><input value={settings.tagline} onChange={(event) => update("tagline", event.target.value)} placeholder="Thoughtful care, close to home."/></label><label className="setting-control"><span>Phone</span><input type="tel" value={settings.phone} onChange={(event) => update("phone", event.target.value)} placeholder="(415) 555-0100"/></label><label className="setting-control"><span>Clinic address</span><input value={settings.address} onChange={(event) => update("address", event.target.value)} placeholder="248 Willow Creek Road"/></label><label className="setting-control color-control"><span>Brand color</span><span className="color-input-wrap"><input type="color" value={settings.accentColor} onChange={(event) => update("accentColor", event.target.value)}/><code>{settings.accentColor.toUpperCase()}</code></span></label></div></div></section>
 

@@ -1,5 +1,5 @@
-import type { Appointment } from "@/services/clinicApi";
-import { formatDate, formatTime } from "@/services/clinicApi";
+import type { Appointment } from "@/services/api/types";
+import { formatDate, formatTime } from "@/services/api/formatters";
 import StatusBadge from "@/components/StatusBadge";
 
 export default function AppointmentTable({ appointments, actions, providerNames = {} }: { appointments: Appointment[]; actions?: (appointment: Appointment) => React.ReactNode; providerNames?: Record<string, string> }) {

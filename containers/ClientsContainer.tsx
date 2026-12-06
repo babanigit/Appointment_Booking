@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import StatusBadge from "@/components/StatusBadge";
-import { formatDate, formatTime, listAppointments, updateClientDetails, type Appointment } from "@/services/clinicApi";
+import { listAppointments, updateClientDetails } from "@/services/api/appointments";
+import { formatDate, formatTime } from "@/services/api/formatters";
+import type { Appointment } from "@/services/api/types";
 
 type ClientRecord = { name: string; email: string; phone: string; visits: Appointment[] };
 
@@ -14,7 +16,7 @@ export default function ClientsContainer() {
   const [editName, setEditName] = useState("");
   const [editPhone, setEditPhone] = useState("");
   const [notice, setNotice] = useState("");
-  useEffect(() => { void listAppointments().then(setAppointments); }, []);
+  useEffect(() => { void listAppointments().then(setAppointments).catch((caught: unknown) => setNotice(caught instanceof Error ? caught.message : "Could not load patient records.")); }, []);
   const clients = useMemo(() => {
     const records = new Map<string, ClientRecord>();
     for (const appointment of appointments) {
@@ -32,11 +34,15 @@ export default function ClientsContainer() {
   };
   const saveDetails = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    await updateClientDetails(selectedEmail, editName.trim(), editPhone.trim());
-    setAppointments(await listAppointments());
-    setSelectedEmail("");
-    setNotice("Patient details updated across their appointment record.");
-    window.setTimeout(() => setNotice(""), 3000);
+    try {
+      await updateClientDetails(selectedEmail, editName.trim(), editPhone.trim());
+      setAppointments(await listAppointments());
+      setSelectedEmail("");
+      setNotice("Patient details updated across their appointment record.");
+      window.setTimeout(() => setNotice(""), 3000);
+    } catch (caught) {
+      setNotice(caught instanceof Error ? caught.message : "Could not update patient details.");
+    }
   };
   return <div className="page-content"><PageHeader eyebrow="PATIENT DIRECTORY" title="Patients" description="Patient contact details and appointment history in one place."/>
     {notice && <div className="inline-notice">✓ {notice}</div>}

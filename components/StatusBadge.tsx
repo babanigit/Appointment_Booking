@@ -1,4 +1,4 @@
-import type { AppointmentStatus } from "@/services/clinicApi";
+import type { AppointmentStatus } from "@/services/api/types";
 
 export default function StatusBadge({ status }: { status: AppointmentStatus }) {
   const labels: Record<AppointmentStatus, string> = {

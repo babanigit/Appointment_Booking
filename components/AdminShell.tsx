@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { defaultClinicSettings, getAccentForeground, getClinicSettings, listAppointments, type ClinicSettings } from "@/services/clinicApi";
+import { defaultClinicSettings, getAccentForeground, getClinicSettings } from "@/services/api/clinic";
+import { listAppointments } from "@/services/api/appointments";
+import type { ClinicSettings } from "@/services/api/types";
 
 const navigation = [
   { href: "/", label: "Overview", icon: "◫" },
@@ -20,10 +22,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [clinic, setClinic] = useState<ClinicSettings>(defaultClinicSettings);
   const [pendingCount, setPendingCount] = useState(0);
   useEffect(() => {
-    void getClinicSettings().then(setClinic);
-    void listAppointments().then((appointments) => setPendingCount(appointments.filter((appointment) => appointment.status === "pending").length));
-    const refreshSettings = () => { void getClinicSettings().then(setClinic); };
-    const refreshAppointments = () => { void listAppointments().then((appointments) => setPendingCount(appointments.filter((appointment) => appointment.status === "pending").length)); };
+    void getClinicSettings().then(setClinic).catch(() => undefined);
+    void listAppointments().then((appointments) => setPendingCount(appointments.filter((appointment) => appointment.status === "pending").length)).catch(() => undefined);
+    const refreshSettings = () => { void getClinicSettings().then(setClinic).catch(() => undefined); };
+    const refreshAppointments = () => { void listAppointments().then((appointments) => setPendingCount(appointments.filter((appointment) => appointment.status === "pending").length)).catch(() => undefined); };
     window.addEventListener("clinic-settings-change", refreshSettings);
     window.addEventListener("clinic-appointments-change", refreshAppointments);
     return () => {
