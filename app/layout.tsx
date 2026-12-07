@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./readability.css";
+import "./responsive.css";
 
 export const metadata: Metadata = {
   title: "Wellnest — Willow Creek Clinic",

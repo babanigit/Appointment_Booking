@@ -18,8 +18,8 @@ export const defaultClinicSettings: ClinicSettings = {
     { id: "new-patient", name: "New patient visit", duration: 45, description: "A longer first appointment to get to know you.", active: true },
   ],
   providers: [
-    { id: "dr-carter", name: "Dr. Michelle Carter", specialty: "Family medicine", active: true },
-    { id: "dr-lee", name: "Dr. Jordan Lee", specialty: "Primary care", active: true },
+    { id: "dr-Panchal", name: "Dr. Aniket Panchal", specialty: "Family medicine", active: true },
+    { id: "dr-Pim", name: "Dr. Avinash Pimpalkar", specialty: "Primary care", active: true },
   ],
 };
 

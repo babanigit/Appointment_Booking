@@ -215,7 +215,7 @@ export default function DashboardContainer() {
     <div className="page-content">
       <PageHeader
         eyebrow="YOUR CLINIC AT A GLANCE"
-        title="Good morning, Michelle"
+        title="Good morning, Aniket Panchal"
         description="A calmer view of the day ahead at Willow Creek Clinic."
         action={
           <Link className="button button-primary" href="/book">
