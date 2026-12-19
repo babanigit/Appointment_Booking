@@ -1,4 +1,62 @@
 /* Shared layout refinements for tablet, phone, and wide desktop screens. */
+.api-startup {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.api-startup-card {
+  width: min(100%, 440px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 36px 26px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.api-startup-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-foreground, #fff);
+  font-size: 22px;
+}
+
+.api-startup-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: api-spin .9s linear infinite;
+}
+
+.api-startup-card h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 28px);
+  line-height: 1.25;
+}
+
+.api-startup-card p {
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api-startup-spinner { animation: none; }
+}
+
 .clinic-app,
 .clinic-main,
 .page-content,

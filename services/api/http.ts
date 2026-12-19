@@ -1,4 +1,4 @@
-const DEFAULT_API_BASE_URL = "https://localhost:7083/api";
+const DEFAULT_API_BASE_URL = "http://localhost:5045/api";
 
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_DOTNET_API_BASE_URL ?? DEFAULT_API_BASE_URL
@@ -15,11 +15,14 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiRequest<T>(path: string, init: RequestInit = {}, timeoutMs = 12000): Promise<T> {
   const normalizedPath = path.replace(/^\/+/, "");
   const url = `${API_BASE_URL}/${normalizedPath}`;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  const abortFromCaller = () => controller.abort();
+  if (init.signal?.aborted) controller.abort();
+  else init.signal?.addEventListener("abort", abortFromCaller, { once: true });
 
   try {
     const response = await fetch(url, {
@@ -30,7 +33,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
         ...(init.body ? { "Content-Type": "application/json" } : {}),
         ...init.headers,
       },
-      signal: init.signal ?? controller.signal,
+      signal: controller.signal,
     });
 
     if (response.status === 204) return undefined as T;
@@ -54,7 +57,8 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   } catch (error) {
     if (error instanceof ApiError) throw error;
     if (error instanceof DOMException && error.name === "AbortError") {
-      throw new ApiError("The API request timed out after 12 seconds.", undefined, normalizedPath);
+      if (init.signal?.aborted) throw error;
+      throw new ApiError(`The API request timed out after ${timeoutMs / 1000} seconds.`, undefined, normalizedPath);
     }
     if (error instanceof TypeError) {
       throw new ApiError(`Could not connect to ${API_BASE_URL}. Check that the API is running, HTTPS is trusted, and CORS allows this app.` , undefined, normalizedPath);
@@ -62,6 +66,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     throw error;
   } finally {
     clearTimeout(timeout);
+    init.signal?.removeEventListener("abort", abortFromCaller);
   }
 }
 

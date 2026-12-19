@@ -10,6 +10,8 @@ All app data requests go through `http.ts`. Set `NEXT_PUBLIC_DOTNET_API_BASE_URL
 | `types.ts` | Shared API contract types |
 | `formatters.ts` | Date and time display helpers |
 
-`dotnetHealthCheck.ts` calls `GET /testing` through the same HTTP client. Requests are uncached, have a 12 second timeout, and throw `ApiError` with the HTTP status and API message when available.
+`dotnetHealthCheck.ts` calls `GET /testing` through the same HTTP client. Normal requests have a 12 second timeout. The startup health check allows up to 60 seconds for the server to wake up. The root layout waits for `success: true` before showing the app and retries after 5 seconds when a check fails.
+
+For Render, set `NEXT_PUBLIC_DOTNET_API_BASE_URL` to your deployed API base URL including `/api`, for example `https://your-service.onrender.com/api`. Rebuild the Next.js app after changing this public variable.
 
 The browser calls the API directly. For local HTTPS, trust the .NET development certificate and configure ASP.NET Core CORS to allow the Next.js origin (usually `http://localhost:3000`).

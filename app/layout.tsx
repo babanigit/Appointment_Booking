@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ApiStartupGate from "@/components/ApiStartupGate";
 import "./globals.css";
 import "./readability.css";
 import "./responsive.css";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col"><ApiStartupGate>{children}</ApiStartupGate></body>
     </html>
   );
 }
